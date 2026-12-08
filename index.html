@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jeri Converter</title>
+<style>
+  *{box-sizing:border-box; font-family:'Segoe UI',Arial;}
+  body{margin:0; background:#7c3aed; min-height:100vh; display:flex; justify-content:center; padding:20px;}
+  .main{width:100%; max-width:400px;}
+  .top{text-align:center; color:white; padding:10px;}
+  .top h1{margin:0; font-size:32px;}
+  .top p{opacity:0.9; margin:5px 0 15px 0;}
+  .card{background:white; border-radius:20px; padding:22px; box-shadow:0 10px 25px rgba(0,0,0,0.2);}
+  .card h2{text-align:center; margin:0 0 15px 0; color:#4c1d95;}
+  label{font-weight:bold; font-size:14px; color:#333;}
+  input{width:100%; padding:13px; margin:8px 0 15px 0; border:2px solid #ddd; border-radius:12px; font-size:18px; outline:none; text-align:center;}
+  .btn{width:100%; padding:14px; background:#7c3aed; color:white; border:none; border-radius:12px; font-size:17px; font-weight:bold; cursor:pointer;}
+  .btn2{background:#059669;}
+  .out{background:#f3f0ff; border-radius:12px; padding:14px; margin-top:15px;}
+  .out p{margin:8px 0; font-size:17px;}
+  .err{color:red; text-align:center; font-weight:bold; font-size:14px; min-height:18px;}
+  .footer{text-align:center; color:white; font-size:13px; margin-top:15px;}
+</style>
+</head>
+<body>
+<div class="main">
+  <div class="top"><h1>✨ Jeri Converter ✨</h1><p>Decimal ⇄ Binary ⇄ Hexadecimal</p></div>
+  <div class="card">
+    <h2>🔢 Number Converter</h2>
+    <label>Enter Decimal Number:</label>
+    <input type="text" id="decimal" placeholder="e.g. 25">
+    <button class="btn" onclick="fromDec()">Convert Now 🚀</button>
+    <p class="err" id="err1"></p>
+    <div class="out"><p><b>Binary:</b> <span id="binOut">-</span></p><p><b>Hexadecimal:</b> <span id="hexOut">-</span></p></div>
+    <hr style="margin:20px 0;">
+    <label>Bonus: Enter Binary / Hex:</label>
+    <input type="text" id="other" placeholder="e.g. 11001 or 19">
+    <button class="btn btn2" onclick="toDec()">Convert to Decimal</button>
+    <p class="err" id="err2"></p>
+    <div class="out"><p><b>Decimal:</b> <span id="decOut">-</span></p></div>
+  </div>
+  <div class="footer">Made by Javeriya | ALP Project ❤️</div>
+</div>
+<script>
+function fromDec(){
+  let v=document.getElementById("decimal").value.trim();
+  let e=document.getElementById("err1");
+  if(v===""||isNaN(v)){ e.innerText="Please enter a valid number!"; return; }
+  let n=Number(v);
+  if(n<0||!Number.isInteger(n)){ e.innerText="Please enter positive whole number!"; return; }
+  e.innerText="";
+  document.getElementById("binOut").innerText=n.toString(2);
+  document.getElementById("hexOut").innerText=n.toString(16).toUpperCase();
+}
+function toDec(){
+  let v=document.getElementById("other").value.trim();
+  let e=document.getElementById("err2");
+  let o=document.getElementById("decOut");
+  if(v===""){ e.innerText="Please enter value!"; return; }
+  if(/^[01]+$/.test(v)){ o.innerText=parseInt(v,2); e.innerText="Detected as Binary ✓"; }
+  else if(/^[0-9A-Fa-f]+$/.test(v)){ o.innerText=parseInt(v,16); e.innerText="Detected as Hexadecimal ✓"; }
+  else{ e.innerText="Invalid Binary / Hex!"; o.innerText="-"; }
+}
+</script>
+</body>
+</html>
